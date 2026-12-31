@@ -1,0 +1,2 @@
+[functions.register-rise-up]
+verify_jwt = false

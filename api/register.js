@@ -79,10 +79,12 @@ async function saveRegistration(data) {
   const accessToken = await getGoogleAccessToken();
   // Quote the worksheet name because the configured tab contains spaces and punctuation.
   const quotedTab = "'" + sheetTab.replace(/'/g, "''") + "'";
-  // Tally owns columns A:B; the custom website form writes only to columns C:K.
-  const range = `${quotedTab}!C:K`;
+  // Keep the first two legacy Tally columns blank; write registration data from column C onward.
+  const range = `${quotedTab}!A:K`;
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(range)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`;
   const values = [[
+    "",
+    "",
     new Date().toISOString(),
     String(data.name).trim(),
     data.gender,

@@ -131,7 +131,32 @@ async function sendConfirmation(data) {
       from,
       to: [String(data.email).trim()],
       subject: "Your Rise Up 2027 registration",
-      html: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:24px;color:#21145f;line-height:1.65"><h1>You're registered, ${firstName}!</h1><p>Thank you for registering for Rise Up 2027.</p><p><strong>Saturday, 23 January 2027</strong><br>9:45am<br>Church Auditorium</p><p>Your selected breakout session: <strong>${breakout}</strong>.</p><p>We look forward to seeing you.</p><p>Rise Up 2027<br>RCCG Region 53 HQ Youth and Young Adults</p></div>`,
+      html: `<div style="margin:0;padding:32px 12px;background:#f3f1f8;font-family:Arial,Helvetica,sans-serif;color:#211b3b;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:620px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden;">
+          <tr><td style="padding:26px 30px 20px;text-align:center;border-bottom:1px solid #eeeaf4;">
+            <img src="https://riseup2027.vercel.app/logo.svg" alt="RCCG Region 53 HQ Youth and Young Adults — Vibrant Youth" width="360" style="display:block;width:100%;max-width:360px;height:auto;margin:0 auto;border:0;">
+          </td></tr>
+          <tr><td style="padding:34px;background:#21145f;color:#ffffff;">
+            <p style="margin:0 0 10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f5c7d0;font-weight:bold;">Registration confirmed</p>
+            <h1 style="margin:0;font-size:30px;line-height:1.2;color:#ffffff;">You're on the list, ${firstName}!</h1>
+            <p style="margin:14px 0 0;font-size:16px;line-height:1.6;color:#f3efff;">Get ready to rise beyond potential and step into influence.</p>
+          </td></tr>
+          <tr><td style="padding:28px 34px 8px;">
+            <p style="margin:0 0 20px;font-size:16px;line-height:1.65;color:#4b465c;">Thank you for registering for <strong style="color:#21145f;">Rise Up 2027</strong>. We're looking forward to welcoming you.</p>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#f7f5fb;border:1px solid #e9e4f2;border-radius:12px;"><tr><td style="padding:20px 22px;">
+              <p style="margin:0 0 14px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#766d8d;font-weight:bold;">Event details</p>
+              <p style="margin:0 0 12px;font-size:16px;line-height:1.5;color:#21145f;"><strong>Saturday, 23 January 2027</strong><br><span style="color:#514b65;">9:45am</span></p>
+              <p style="margin:0;font-size:15px;line-height:1.5;color:#514b65;"><strong style="color:#21145f;">Venue</strong><br>Church Auditorium</p>
+            </td></tr></table>
+          </td></tr>
+          <tr><td style="padding:22px 34px 30px;">
+            <p style="margin:0 0 8px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#766d8d;font-weight:bold;">Your breakout session</p>
+            <p style="margin:0;padding:14px 16px;border-left:4px solid #d7193f;background:#fff7f8;font-size:16px;font-weight:bold;color:#21145f;">${breakout}</p>
+            <p style="margin:24px 0 0;font-size:15px;line-height:1.65;color:#514b65;">Come expectant. Come ready to learn, connect and take action.</p>
+            <p style="margin:20px 0 0;font-size:15px;line-height:1.6;color:#21145f;font-weight:bold;">See you there!<br><span style="font-weight:normal;color:#514b65;">Rise Up 2027 Team</span></p>
+          </td></tr>
+          <tr><td style="padding:18px 30px;background:#171044;text-align:center;"><p style="margin:0;font-size:12px;line-height:1.6;color:#d9d3eb;">RCCG Region 53 HQ Youth and Young Adults<br><strong style="color:#ffffff;letter-spacing:1px;">VIBRANT YOUTH</strong></p></td></tr>
+        </table></div>`,
     }),
   });
   if (!emailResponse.ok) {

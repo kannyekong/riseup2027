@@ -5,6 +5,10 @@ const submit = form.querySelector("[type=submit]");
 const otherField = document.getElementById("other-field");
 const otherInput = otherField.querySelector("input");
 
+// Public Supabase settings are injected by Astro at build time.
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
+const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
+
 // We show our own messages; without JavaScript the browser's built-in checks still apply.
 form.noValidate = true;
 
@@ -68,25 +72,34 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
+  if (!supabaseUrl || !supabaseAnonKey) {
+    formError.textContent = "Registration is not configured yet. Please try again later.";
+    formError.hidden = false;
+    return;
+  }
+
   const data = new FormData(form);
+  const payload = Object.fromEntries(data.entries());
   submit.disabled = true;
   submit.textContent = "Registering…";
-  try {
-    const endpoint = import.meta.env.PUBLIC_GOOGLE_APPS_SCRIPT_URL;
-    if (!endpoint) {
-      throw new Error("Registration endpoint is not configured. Set PUBLIC_GOOGLE_APPS_SCRIPT_URL.");
-    }
 
-    const payload = Object.fromEntries(data.entries());
-    const response = await fetch(endpoint, {
+  try {
+    const response = await fetch(`${supabaseUrl}/functions/v1/register-rise-up`, {
       method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": supabaseAnonKey,
+        "Authorization": `Bearer ${supabaseAnonKey}`,
+      },
       body: JSON.stringify(payload),
     });
-    // Apps Script responses in no-cors mode are opaque; successful dispatch is the
-    // strongest confirmation available to a static browser form without a proxy.
 
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || "Your registration could not be saved. Please try again.");
+    }
+
+    // The success state is shown only after the Edge Function confirms the database insert.
     document.getElementById("done-name").textContent = `, ${data.get("name").trim().split(/\s+/)[0]}`;
     document.getElementById("done-topic").textContent = data.get("breakout-session");
     form.reset();
@@ -96,8 +109,8 @@ form.addEventListener("submit", async (event) => {
     done.focus({ preventScroll: true });
     document.getElementById("register").scrollIntoView();
   } catch (error) {
-    console.error(error);
-    formError.textContent = "Your registration did not go through. Your answers are still here, so check your connection and try again.";
+    console.error("Rise Up registration failed:", error);
+    formError.textContent = error.message || "Your registration did not go through. Your answers are still here, so check your connection and try again.";
     formError.hidden = false;
   } finally {
     submit.disabled = false;

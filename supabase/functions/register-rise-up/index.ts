@@ -25,13 +25,14 @@ function jsonResponse(body: Record<string, unknown>, status: number, headers: He
 }
 
 function escapeHtml(value: string) {
-  return value.replace(/[&<>"']/g, (character) => ({
+  const entities: Record<string, string> = {
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
     "'": "&#39;",
-  })[character] ?? character);
+  };
+  return value.replace(/[&<>"']/g, (character) => entities[character] ?? character);
 }
 
 Deno.serve(async (request) => {
@@ -149,6 +150,7 @@ Deno.serve(async (request) => {
     let emailSent = false;
 
     if (resendApiKey && fromEmail) {
+      try {
       const safeName = escapeHtml(name);
       const safeTopic = escapeHtml(breakoutSession);
       const attendeeEmail = await fetch("https://api.resend.com/emails", {
@@ -208,6 +210,10 @@ Deno.serve(async (request) => {
             `,
           }),
         });
+      }
+      } catch (emailError) {
+        // Keep the saved registration successful even if the Resend API is unavailable.
+        console.error("Registration saved, but email delivery failed:", emailError);
       }
     } else {
       console.warn("Registration saved, but Resend is not configured yet.");

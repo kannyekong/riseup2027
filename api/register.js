@@ -77,7 +77,10 @@ async function saveRegistration(data) {
   if (!spreadsheetId) throw new Error("GOOGLE_SHEET_ID is not configured.");
 
   const accessToken = await getGoogleAccessToken();
-  const range = `${sheetTab}!A:J`;
+  // Quote the worksheet name because the configured tab contains spaces and punctuation.
+  const quotedTab = "'" + sheetTab.replace(/'/g, "''") + "'";
+  // Tally owns columns A:B; the custom website form writes only to columns C:K.
+  const range = `${quotedTab}!C:K`;
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(range)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`;
   const values = [[
     new Date().toISOString(),
@@ -86,8 +89,9 @@ async function saveRegistration(data) {
     String(data.whatsapp).trim(),
     String(data.email).trim().toLowerCase(),
     String(data.occupation).trim(),
-    data["describes-you"],
-    String(data["describes-you-other"] ?? "").trim(),
+    data["describes-you"] === "Other"
+      ? `Other: ${String(data["describes-you-other"] ?? "").trim()}`
+      : data["describes-you"],
     data["breakout-session"],
     String(data.question ?? "").trim(),
   ]];

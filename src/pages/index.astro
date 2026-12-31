@@ -127,6 +127,10 @@ import "../styles/global.css";
 
       <div class="sheet">
         <form name="rise-up-registration" method="POST">
+          <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+            <label for="website">Leave this field empty</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
 <div class="field">
             <label for="name">Name</label>
             <input id="name" name="name" type="text" autocomplete="name" required data-error="Enter your name.">

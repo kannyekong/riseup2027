@@ -78,7 +78,7 @@ async function saveRegistration(data) {
 
   const accessToken = await getGoogleAccessToken();
   const range = `${sheetTab}!A:J`;
-  const url = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(range)}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
+  const url = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(range)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`;
   const values = [[
     new Date().toISOString(),
     String(data.name).trim(),

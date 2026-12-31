@@ -99,17 +99,17 @@ import "../styles/global.css";
     <section class="corners" id="corners" aria-labelledby="corners-title">
       <div class="corners__head">
         <h2 id="corners-title">Two breakout corners</h2>
-        <p>Small practical groups, so you leave with tools as well as inspiration. Pick the topic you need most and it will be filled in on your registration.</p>
+        <p>Small practical groups, so you leave with tools as well as inspiration. Choose the breakout topic that meets your need when you complete the registration form.</p>
       </div>
       <div class="corner">
         <h3>Career corner</h3>
-        <a href="#register" data-topic="CV Review">CV Review</a>
-        <a href="#register" data-topic="LinkedIn Optimization">LinkedIn Optimization</a>
+        <a href="#register">CV Review</a>
+        <a href="#register">LinkedIn Optimization</a>
       </div>
       <div class="corner">
         <h3>Business corner</h3>
-        <a href="#register" data-topic="Business Plan">Business Plan</a>
-        <a href="#register" data-topic="Financial Management">Financial Management</a>
+        <a href="#register">Business Plan</a>
+        <a href="#register">Financial Management</a>
       </div>
     </section>
 
@@ -125,83 +125,19 @@ import "../styles/global.css";
         </ul>
       </div>
 
-      <div class="sheet">
-        <form name="rise-up-registration" method="POST">
-          <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
-            <label for="website">Leave this field empty</label>
-            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-<div class="field">
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required data-error="Enter your name.">
-          </div>
-
-          <fieldset class="field">
-            <legend>Gender</legend>
-            <div class="picks">
-              <label><input type="radio" name="gender" value="Female" required data-error="Choose an option."><span>Female</span></label>
-              <label><input type="radio" name="gender" value="Male"><span>Male</span></label>
-            </div>
-          </fieldset>
-
-          <div class="pair">
-            <div class="field">
-              <label for="whatsapp">WhatsApp number</label>
-              <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" required pattern="[+]?[0-9 \(\)\-]{7,20}" aria-describedby="whatsapp-hint" data-error="Enter a full phone number, including the country code.">
-              <p class="hint" id="whatsapp-hint">Include your country code</p>
-            </div>
-            <div class="field">
-              <label for="email">Email address</label>
-              <input id="email" name="email" type="email" autocomplete="email" required data-error="Enter an email address, like name@example.com.">
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="occupation">Occupation</label>
-            <input id="occupation" name="occupation" type="text" autocomplete="organization-title" required data-error="Enter your occupation. If you study, write “Student”.">
-          </div>
-
-          <fieldset class="field">
-            <legend>Which describes you most?</legend>
-            <div class="picks">
-              <label><input type="radio" name="describes-you" value="Career person" required data-error="Choose the one that fits best."><span>Career person</span></label>
-              <label><input type="radio" name="describes-you" value="Entrepreneur"><span>Entrepreneur</span></label>
-              <label><input type="radio" name="describes-you" value="Student"><span>Student</span></label>
-              <label><input type="radio" name="describes-you" value="Other"><span>Other</span></label>
-            </div>
-          </fieldset>
-          <div class="field" id="other-field">
-            <label for="describes-you-other">If other, please specify</label>
-            <input id="describes-you-other" name="describes-you-other" type="text" data-error="Tell us what describes you.">
-          </div>
-
-          <fieldset class="field">
-            <legend>Which breakout session meets your need?</legend>
-            <div class="picks picks--two">
-              <label><input type="radio" name="breakout-session" value="Financial Management" required data-error="Choose a breakout session."><span>Financial Management</span></label>
-              <label><input type="radio" name="breakout-session" value="CV Review"><span>CV Review</span></label>
-              <label><input type="radio" name="breakout-session" value="Business Plan"><span>Business Plan</span></label>
-              <label><input type="radio" name="breakout-session" value="LinkedIn Optimization"><span>LinkedIn Optimization</span></label>
-            </div>
-          </fieldset>
-
-          <div class="field">
-            <label for="question">What question would you like to ask our speakers? <span class="optional">Optional</span></label>
-            <textarea id="question" name="question" rows="4"></textarea>
-          </div>
-
-          <p class="form-error" id="form-error" role="alert" hidden></p>
-          <button class="button button--wide" type="submit">Register</button>
-        </form>
-
-        <div class="done" id="done" tabindex="-1" hidden>
-          <h3>You’re registered<span id="done-name"></span></h3>
-          <p>We’ll see you on Saturday 23 January 2027 at 9:45am in the Church Auditorium. Your breakout session is <b id="done-topic"></b>.</p>
-          <div class="done__actions">
-            <a class="button" href="/rise-up-2027.ics" download>Add to calendar</a>
-            <button class="textlink" type="button" id="again">Register someone else</button>
-          </div>
-        </div>
+      <div class="sheet tally-sheet">
+        <iframe
+          data-tally-src="https://tally.so/embed/yXxg98?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+          loading="lazy"
+          width="100%"
+          height="900"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+          title="Rise Up 2027 registration form"
+        ></iframe>
+        <script async src="https://tally.so/widgets/embed.js"></script>
+      </div>
       </div>
     </section>
   </main>

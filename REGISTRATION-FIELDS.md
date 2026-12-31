@@ -1,6 +1,6 @@
 # Rise Up 2027 registration fields
 
-The custom Astro form collects these fields in this order:
+The published Tally form at https://tally.so/r/yXxg98 is the registration source of truth. Keep these fields in the form:
 
 1. Name — required
 2. Gender — Female / Male, required
@@ -12,4 +12,4 @@ The custom Astro form collects these fields in this order:
 8. Which breakout session meets your need? — Financial Management / CV Review / Business Plan / LinkedIn Optimization, required
 9. What question would you like to ask our speakers? — optional
 
-The form writes to Supabase table `public.rise_up_registrations`. Confirmation and optional organiser emails are sent by the `register-rise-up` Supabase Edge Function through Resend.
+The Tally Google Sheets integration stores each completed submission in the connected spreadsheet. The Vercel webhook uses the email field to send the attendee a confirmation through Resend.

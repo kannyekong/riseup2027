@@ -133,9 +133,7 @@ async function sendConfirmation(data) {
       subject: "Your Rise Up 2027 registration",
       html: `<div style="margin:0;padding:32px 12px;background:#f3f1f8;font-family:Arial,Helvetica,sans-serif;color:#211b3b;">
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:620px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden;">
-          <tr><td style="padding:26px 30px 20px;text-align:center;border-bottom:1px solid #eeeaf4;">
-            <img src="https://riseup2027.vercel.app/logo.svg" alt="RCCG Region 53 HQ Youth and Young Adults — Vibrant Youth" width="360" style="display:block;width:100%;max-width:360px;height:auto;margin:0 auto;border:0;">
-          </td></tr>
+          <tr><td style="height:8px;background:#d7193f;font-size:0;line-height:0;">&nbsp;</td></tr>
           <tr><td style="padding:34px;background:#21145f;color:#ffffff;">
             <p style="margin:0 0 10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f5c7d0;font-weight:bold;">Registration confirmed</p>
             <h1 style="margin:0;font-size:30px;line-height:1.2;color:#ffffff;">You're on the list, ${firstName}!</h1>

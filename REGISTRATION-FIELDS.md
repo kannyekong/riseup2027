@@ -1,6 +1,6 @@
 # Rise Up 2027 registration fields
 
-The published Tally form at https://tally.so/r/yXxg98 is the registration source of truth. Keep these fields in the form:
+The Rise Up website's custom Astro registration form collects these fields in this order:
 
 1. Name — required
 2. Gender — Female / Male, required
@@ -12,4 +12,4 @@ The published Tally form at https://tally.so/r/yXxg98 is the registration source
 8. Which breakout session meets your need? — Financial Management / CV Review / Business Plan / LinkedIn Optimization, required
 9. What question would you like to ask our speakers? — optional
 
-The Tally Google Sheets integration stores each completed submission in the connected spreadsheet. The Vercel webhook uses the email field to send the attendee a confirmation through Resend.
+The form posts JSON to the Vercel endpoint at `/api/register`. The endpoint validates the data, appends a row to the configured Google Sheet, and then attempts to send a confirmation email through Resend.

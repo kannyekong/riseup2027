@@ -108,6 +108,7 @@ h2 { font: 850 clamp(2.25rem, 5.6vw, 5rem)/.98 var(--display); font-stretch: 78%
 .register h2 { font-size: clamp(3rem, 8vw, 7.5rem); font-stretch: 60%; line-height: .9; }
 .register__when { margin-top: 1.25rem; font-size: 1.1875rem; font-weight: 600; }
 .register__aside h3 { margin-top: 2.5rem; font-size: 1.0625rem; }
+.register__benefits-title mark { display: inline-block; padding: .7rem 1rem .75rem; border-radius: .35rem; background: var(--green); color: #fff; font: 800 clamp(1.125rem, 1.8vw, 1.375rem)/1.15 var(--display); font-stretch: 82%; letter-spacing: -.015em; box-shadow: .35rem .35rem 0 #d3ebdb; }
 .register__aside li { max-width: 26rem; padding: .7rem 0; border-bottom: 1px solid #b9b5da; }
 .sheet { padding: clamp(1.25rem, 4vw, 3.25rem); background: var(--tint); }
 .trap { position: absolute; left: -9999px; }
